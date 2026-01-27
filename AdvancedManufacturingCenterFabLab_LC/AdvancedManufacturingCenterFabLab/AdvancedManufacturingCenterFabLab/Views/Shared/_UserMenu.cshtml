@@ -1,0 +1,76 @@
+﻿<div id="userMenu" class="user-menu" style="display:none;">
+    <div class="menu-header">
+        <i class="fa fa-user-circle"></i>
+        <div>
+            <p class="user-name">سالم محمد خالد</p>
+            <p class="user-role">مقدم</p>
+        </div>
+    </div>
+    <hr />
+    <a href="@Url.Action("Profile", "Home")" class="menu-item">الملف الشخصي</a>
+    <a href="#" class="menu-item">تسجيل خروج</a>
+</div>
+
+<style>
+    .user-menu {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background-color: #1f2a52;
+        color: #fff;
+        padding: 15px 20px;
+        border-radius: 10px;
+        width: 200px;
+        z-index: 999;
+        text-align: right;
+    }
+
+        .user-menu .menu-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-menu .user-name {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .user-menu .user-role {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #d9c47a;
+        }
+
+        .user-menu a.menu-item {
+            display: block;
+            color: white;
+            text-decoration: none;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+            .user-menu a.menu-item:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const userIcon = document.getElementById("userIcon");
+        const userMenu = document.getElementById("userMenu");
+
+        if (userIcon && userMenu) {
+            userIcon.addEventListener("click", function (event) {
+                event.stopPropagation();
+                userMenu.style.display = (userMenu.style.display === "none" || userMenu.style.display === "") ? "block" : "none";
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!userMenu.contains(event.target) && event.target !== userIcon) {
+                    userMenu.style.display = "none";
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,239 @@
+﻿@model AdvancedManufacturingCenterFabLab.Data.User
+
+@{
+    ViewData["Title"] = "الرئيسية";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    string userName = ViewBag.UserName ?? "المستخدم";
+    string greetingText = $"مرحبا، {userName}";
+    string userRole = ViewBag.UserRole ?? "";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    .greeting {
+        font-weight: normal;
+        font-size: 0.9em;
+    }
+
+    body {
+        direction: rtl;
+        background-color: #f9f8f6;
+        font-family: 'Tajawal', sans-serif;
+        padding-bottom: 120px; 
+    }
+
+
+    /* ===== Bookmark Style Title ===== */
+    .bookmark {
+        position: absolute;
+        top: 90px; 
+        right: -20px; /* جزء خارج الشاشة */
+        background-color: #eae2cb; 
+        color: #0c343e;
+        padding: 18px 28px 18px 24px;
+        border-radius: 12px 0 0 12px;
+        font-weight: bold;
+        z-index: 10;
+    }
+
+        /* السهم / الذيل */
+        .bookmark::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: -14px;
+            width: 0;
+            height: 0;
+            border-top: 14px solid #cfc6ad; 
+            border-right: 14px solid transparent;
+        }
+
+        /* النص */
+        .bookmark .greeting {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.9rem;
+            font-weight: normal;
+            opacity: 0.95;
+        }
+
+
+
+    /* ===== Content (متقدمين) ===== */
+    .content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 160px;
+        gap: 50px;
+        margin-bottom: 80px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 220px;
+        margin-bottom: 40px;
+    }
+
+
+
+        .buttons button {
+            background-color: #0c343e;
+            color: #ffffff;
+            border: none;
+            width: 300px;
+            height: 180px;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            gap: 14px; 
+            cursor: pointer;
+            transition: 0.25s ease;
+            box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+        }
+
+            .buttons button i {
+                font-size: 2.8rem; 
+                color: inherit; 
+            }
+
+            .buttons button span {
+                font-size: 1.2rem;
+            }
+
+
+            .buttons button:hover {
+                background-color: #bb9521;
+                transform: translateY(-6px);
+            }
+
+            .buttons button:active {
+                transform: translateY(0) scale(0.97);
+            }
+
+
+
+    .icon-area i {
+        font-size: 7rem;
+        color: #bb9521;
+    }
+
+
+    /* قسم الخطوات */
+    .steps-section {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 120px; 
+        margin-top: 120px;
+    }
+
+    .steps-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        flex-direction: flex-row-reverse; /* ترتيب من اليمين لليسار */
+        font-weight: bold;
+    }
+
+    .step {
+        width: 220px;
+        height: 90px;
+        margin-top: 20px;
+        background-color: #bb9521;
+        color: white;
+        padding: 25px 20px;
+        border-radius: 10px;
+        width: 200px;
+        position: relative;
+        font-weight: bold;
+        display: flex;
+        align-items: center; 
+        justify-content: center; 
+        text-align: center; 
+    }
+
+
+    /* السهم بين الخطوات */
+    .arrow {
+        width: 40px;
+        height: 2px;
+        background-color: #0c343e;
+        position: relative;
+        margin-top: 20px;
+       
+    }
+
+        .arrow::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -8px;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 8px solid #0c343e; 
+        }
+</style>
+
+<!-- ===== Header ===== -->
+<div class="header">
+    <div class="page-title bookmark">
+        الرئيسية
+        <br>
+        <span class="greeting">@greetingText</span>
+    </div>
+
+</div>
+
+<!-- ===== Main Content ===== -->
+<div class="buttons">
+    <button onclick="location.href='@Url.Action("CreateRequest1", "Home")'">
+        <i class="fa-solid fa-plus-circle"></i>
+        <span>إنشاء طلب جديد</span>
+    </button>
+
+    <button onclick="location.href='@Url.Action("MyRequests", "Orders")'">
+        <i class="fa-solid fa-folder-open"></i>
+        <span>الطلبات الحالية</span>
+    </button>
+
+    <button onclick="location.href='@Url.Action("ClosedRequests", "Home")'">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>الطلبات المغلقة</span>
+    </button>
+</div>
+
+
+
+<div></div>
+<!-- ======= Steps =======  move to CreateRequest page-->
+<div class="steps-section">
+    <h3 class="mb-4" style="color:#0c343e; font-weight: bold;">خطوات الاستفادة من المنصة</h3>
+    <div class="steps-container">
+
+        <div class="step">إنشاء حساب أو تسجيل دخول</div>
+        <div class="arrow"></div>
+
+        <div class="step">تعبئة نموذج الطلب</div>
+        <div class="arrow"></div>
+
+        <div class="step">مراجعة الطلب من قبل المراجعين</div>
+        <div class="arrow"></div>
+
+        <div class="step">متابعة حالة الطلب</div>
+        <div class="arrow"></div>
+
+        <div class="step">إرسال الرد</div>
+
+    </div>
+</div>

@@ -1,0 +1,171 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = AdvancedManufacturingCenterFabLab
+build_property.RootNamespace = AdvancedManufacturingCenterFabLab
+build_property.ProjectDir = C:\Users\LENO\Desktop\AdvancedManufacturingCenterFabLab_LC\AdvancedManufacturingCenterFabLab\AdvancedManufacturingCenterFabLab\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\LENO\Desktop\AdvancedManufacturingCenterFabLab_LC\AdvancedManufacturingCenterFabLab\AdvancedManufacturingCenterFabLab
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/AddReviewer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxBZGRSZXZpZXdlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/ClosedRequests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDbG9zZWRSZXF1ZXN0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/CreateRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDcmVhdGVSZXF1ZXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/CreateRequest1.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxDcmVhdGVSZXF1ZXN0MS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/EditRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxFZGl0UmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/EditReviewer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxFZGl0UmV2aWV3ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Home.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxIb21lLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/PrintInvoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcmludEludm9pY2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcm9maWxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/RecentRequests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZWNlbnRSZXF1ZXN0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/RequestsList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZXF1ZXN0c0xpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZXNldFBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/ReviewerHome.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZXZpZXdlckhvbWUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/ReviewerRequests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZXZpZXdlclJlcXVlc3RzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/Reviewers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZXZpZXdlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/StatisticalReports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTdGF0aXN0aWNhbFJlcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/StepTwoResetPass.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTdGVwVHdvUmVzZXRQYXNzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/ViewRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxWaWV3UmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/View_Application_AccreditationCommittee.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxWaWV3X0FwcGxpY2F0aW9uX0FjY3JlZGl0YXRpb25Db21taXR0ZWUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/View_Application_Applicant.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxWaWV3X0FwcGxpY2F0aW9uX0FwcGxpY2FudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/View_Application_ProductionTechnician.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxWaWV3X0FwcGxpY2F0aW9uX1Byb2R1Y3Rpb25UZWNobmljaWFuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/View_Application_Supervisor.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxWaWV3X0FwcGxpY2F0aW9uX1N1cGVydmlzb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Home/View_Application_TechnicalDirector.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxWaWV3X0FwcGxpY2F0aW9uX1RlY2huaWNhbERpcmVjdG9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Orders/MyRequests.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3JkZXJzXE15UmVxdWVzdHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Reviewers/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmV2aWV3ZXJzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Reviewers/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmV2aWV3ZXJzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Reviewers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmV2aWV3ZXJzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Shared/_UserMenu.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Vc2VyTWVudS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/LENO/Desktop/AdvancedManufacturingCenterFabLab_LC/AdvancedManufacturingCenterFabLab/AdvancedManufacturingCenterFabLab/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ayykrmnu3c

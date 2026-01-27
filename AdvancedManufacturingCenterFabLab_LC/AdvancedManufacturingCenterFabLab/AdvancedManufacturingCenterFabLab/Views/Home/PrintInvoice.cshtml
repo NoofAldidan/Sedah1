@@ -1,0 +1,197 @@
+﻿@* @page *@
+@* @model AdvancedManufacturingCenterFabLab.Views.Home.PrintInvoiceModel *@
+@model AdvancedManufacturingCenterFabLab.Data.Order
+@if (Model == null)
+{
+    <div class="alert alert-danger text-center">
+        لا توجد بيانات لعرض السعر
+    </div>
+    return;
+}
+
+@{
+    Layout = null;
+    var now = DateTime.Now;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>عرض السعر</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <style>
+        body {
+            font-family: "Tajawal", sans-serif;
+            background: white;
+            padding: 30px;
+        }
+
+        .invoice-box {
+            max-width: 900px;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #bb9521;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header img {
+            height: 150px;
+        }
+
+        .title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #0c343e;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #0c343e;
+            border-bottom: 1px solid #ccc;
+        }
+
+
+        .print-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* تنسيق عام لكل الجداول */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; 
+        }
+
+            /* كل الخلايا */
+            table td {
+                border: 1px solid #000;
+                padding: 8px 10px;
+                vertical-align: middle;
+            }
+
+                /* العمود الأول (العناوين) */
+                table td:first-child {
+                    width: 20%; 
+                    font-weight: 600;
+                    border-left: 1px solid #000; 
+                }
+
+                /* العمود الثاني (القيم) */
+                table td:last-child {
+                    width: 70%;
+                    padding: 8px 10px;
+                }
+
+
+
+        @@media print {
+            .print-btn {
+                display: none;
+            }
+
+            table {
+                page-break-inside: avoid;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice-box">
+
+    <!-- الهيدر -->
+    <div class="header">
+        <div>
+                <div class="title">ملخص عرض السعر</div>
+            <div>التاريخ: @now.ToString("yyyy-MM-dd")</div>
+            <div>الوقت: @now.ToString("HH:mm")</div>
+        </div>
+        <img src="~/Images/AEMC-Logo.svg" />
+    </div>
+
+    <!-- بيانات الجهة -->
+    <div class="section-title">بيانات الجهة</div>
+    <table class="table table-bordered">
+        <tr><td>اسم الجهة</td><td>@Model.Organization_Name</td></tr>
+        <tr><td>الكلية</td><td>@Model.College</td></tr>
+        <tr><td>القسم</td><td>@Model.Department</td></tr>
+    </table>
+
+    <!-- بيانات مقدم الطلب -->
+    <div class="section-title">بيانات مقدم الطلب</div>
+    <table class="table table-bordered">
+        <tr><td>الاسم</td><td>@Model.User?.Full_Name</td></tr>
+        <tr><td>البريد الإلكتروني</td><td>@Model.User?.Email</td></tr>
+        <tr><td>الجوال</td><td>@Model.User?.Phone</td></tr>
+    </table>
+
+    <!-- تفاصيل المشروع -->
+    <div class="section-title">تفاصيل المشروع</div>
+    <table class="table table-bordered">
+        <tr><td>نوع الخدمة</td><td>@Model.Service_Type</td></tr>
+        <tr><td>تفاصيل الخدمة</td><td>@Model.ServiceDetails</td></tr>
+        <tr><td>الوصف</td><td>@Model.Description</td></tr>
+    </table>
+
+
+
+        <!-- تفاصيل المشروع -->
+        <div class="section-title">تفاصيل الحساب البنكي</div>
+        <table class="table table-bordered">
+            <tr><td>البنك</td><td>البنك الأهلي</td></tr>
+            <tr><td>رقم الحساب</td><td>1234567890</td></tr>
+            <tr><td>اسم المستفيد</td><td>المركز الهندسي</td></tr>
+            <tr><td>IBAN</td><td>SA00 0000 0000 0000 0000 0000</td></tr>
+            <tr>
+                <td colspan="2" style="font-size:0.9rem; color:gray;">
+                    *سيتم  طلب تقديم إيصال التحويل المالي بصيغة PDF لاستكمال إجراءات التحقق من الدفع
+                </td>
+            </tr>
+        </table>
+
+    <!-- عرض السعر -->
+    <div class="section-title">عرض السعر</div>
+    <table class="table table-bordered">
+        <tr>
+            <td>المبلغ</td>
+                <td>
+                    <strong>@String.Format("{0:N2}", Model.Price)&nbsp; ﷼ سعودي</strong>
+                </td>
+
+
+
+
+        </tr>
+    </table>
+
+    <!-- زر الطباعة -->
+    <div class="print-btn">
+            <button onclick="window.print()" class="btn btn-success" style="background-color:#0c343e; color:white;">
+                طباعة / حفظ &nbsp;PDF &nbsp; 🖨
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,434 @@
+﻿@model IEnumerable<AdvancedManufacturingCenterFabLab.Data.Order>
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "الطلبات المغلقة";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // نتحقق إذا كان المستخدم غير عميل
+    var showClientNameColumn = false;
+    var email = Context.Session.GetString("UserEmail");
+    if (!string.IsNullOrEmpty(email))
+    {
+        var currentUser = Context.RequestServices
+            .GetService(typeof(AdvancedManufacturingCenterFabLab.Data.ApplicationDbContext)) as AdvancedManufacturingCenterFabLab.Data.ApplicationDbContext;
+
+        var user = currentUser?.Users.FirstOrDefault(u => u.Email == email);
+        if (user != null && user.User_Type?.ToLower() != "client")
+        {
+            showClientNameColumn = true;
+        }
+    }
+}
+
+@section Styles {
+    <style>
+        body {
+            background-color: #f9f8f6;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        
+        .tab-title {
+            background-color: #bb9521;
+            color: white;
+            padding: 12px 40px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            position: absolute;
+            top: -26px;
+            right: 40px;
+            z-index: 5;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+
+        .table-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            width: 85%;
+            margin: 60px auto 50px;
+            padding: 55px 40px 30px;
+            position: relative;
+            overflow: visible;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        thead {
+            background-color: #0c343e;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f5ee;
+        }
+
+        tbody tr:nth-of-type(n+1):hover {
+            background-color: #e6dcc7;
+        }
+
+        .btn-view {
+            background-color: #bb9521;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+            .btn-view:hover {
+                background-color: #0c343e;
+                color: white;
+            }
+
+        .btn-cancel {
+            background-color: #0c343e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+            .btn-cancel:hover {
+                background-color: #bb9521;
+                color: white;
+            }
+
+        
+        .filter-bar {
+            width: 100%;
+            background-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .filter-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+            .search-box input {
+                width: 100%;
+                padding: 10px 38px 10px 12px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-family: "Tajawal", sans-serif;
+                font-size: 0.95rem;
+                background-color: #f8f5ee;
+            }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: #bb9521;
+            pointer-events: none;
+        }
+
+        .filter-wrapper select {
+            flex: 0.4;
+            min-width: 160px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: "Tajawal", sans-serif;
+            font-size: 0.95rem;
+            background-color: #f8f5ee;
+        }
+
+        .pagination {
+            gap: 6px;
+            direction: rtl;
+        }
+
+            .pagination .page-link {
+                min-width: 38px;
+                height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                color: #0c343e;
+                border-radius: 8px;
+                border: 1px solid #bb9521;
+                background-color: #fff;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+                .pagination .page-link:hover {
+                    background-color: #bb9521;
+                    color: #fff;
+                    border-color: #bb9521;
+                }
+
+        .page-item.active .page-link {
+            background-color: #0c343e;
+            border-color: #0c343e;
+            color: #fff;
+        }
+
+        .page-item.disabled .page-link {
+            color: #aaa;
+            background-color: #f5f5f5;
+            border-color: #ddd;
+            pointer-events: none;
+        }
+
+        .pagination .page-link i {
+            font-size: 1.1rem;
+        }
+    </style>
+}
+
+<div class="table-container">
+
+   
+    <div class="tab-title">الطلبات المغلقة</div>
+
+ 
+    <div class="filter-bar">
+        <div class="filter-wrapper">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث هنا..." title="مثال: ابحث برقم الطلب أو العنوان أو اسم الكلية">
+                <span class="search-icon"><i class="bi bi-search"></i></span>
+            </div>
+
+            <select id="statusFilter">
+                <option value="">الكل</option>
+                <option value="منفذ">منفذ</option>
+                <option value="ملغى">ملغى</option>
+                <option value="مرفوض">مرفوض</option>
+                <option value="إيقاف بسبب فشل الدفع">إيقاف</option>
+            </select>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th data-col="ID">رقم الطلب</th>
+                <th data-col="Service_Type">عنوان الطلب</th>
+                @if (showClientNameColumn)
+                {
+                    <th data-col="Client">اسم العميل</th>
+                }
+                <th data-col="College">الكلية</th>
+                <th data-col="Status">الحالة</th>
+                <th data-col="Date">التاريخ</th>
+                <th data-col="Details">التفاصيل</th>
+                <th data-col="Reason">الملاحظات</th>
+                <th data-col="Invoice">الفاتورة</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var order in Model)
+                {
+                    <tr>
+                        <td data-col="ID">@order.ID</td>
+                        <td data-col="Service_Type">@order.Service_Type</td>
+
+                        @if (showClientNameColumn)
+                        {
+                            <td data-col="Client">@order.User?.Full_Name</td>
+                        }
+
+                        <td data-col="College">@order.College</td>
+
+                        <td data-col="Status" data-status="@order.Status">
+                            @if (order.Status == "مرفوض")
+                            {
+                                if ((ViewBag.CurrentUserType?.ToString() ?? "").ToLower() == "client")
+                                {
+                                    <span class="fw-bold">مرفوض</span>
+                                }
+                                else
+                                {
+                                    if (!string.IsNullOrEmpty(order.TechnicalManagerName))
+                                    {
+                                        <span class="fw-bold">مرفوض</span>
+                                        <span>
+                                            بواسطة المدير الفني
+                                            <br />
+                                            @order.TechnicalManagerName
+                                        </span>
+                                    }
+                                    else if (!string.IsNullOrEmpty(order.AccreditationCommitteeName))
+                                    {
+                                        <span class="fw-bold">مرفوض</span>
+                                        <span>
+                                            بواسطة لجنة الاعتماد
+                                            <br />
+                                            @order.TechnicalManagerName
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="fw-bold">مرفوض</span>
+                                    }
+                                }
+                            }
+                            else if (order.Status == "ملغى")
+                            {
+                                <span class="fw-bold">ملغى</span>
+                                <span>من قبل العميل</span>
+                            }
+                            else if (order.Status == "إيقاف بسبب فشل الدفع")
+                            {
+                                <span class="fw-bold">إيقاف</span>
+                                <span>بسبب فشل الدفع</span>
+                            }
+                            else
+                            {
+                                <span class="fw-bold">@order.Status</span>
+                            }
+                        </td>
+
+                        <td data-col="Date">@order.Submit_Date?.ToString("yyyy/MM/dd")</td>
+
+                        <td data-col="Details">
+                            <a href="/Home/ViewRequest/@order.ID" class="btn-view">عرض</a>
+                        </td>
+
+                        <td data-col="Reason">
+                            @if (!string.IsNullOrEmpty(order.Reason))
+                            {
+                                <button type="button" class="btn-view" onclick="openEditPopup('@order.Reason', '@order.ID')">عرض</button>
+                            }
+                        </td>
+
+                        <td data-col="Invoice">
+                            @if (!string.IsNullOrEmpty(order.Invoice))
+                            {
+                                <a href="/Home/ViewRequest/@order.ID" class="btn-view">عرض</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="@(showClientNameColumn ? 9 : 8)" class="text-center p-4" style="font-size:1.1rem; color:#1f2a44;">
+                        لا توجد طلبات مغلقة
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage - 1)">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage + 1)">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
+</div>
+
+<!-- Popup Modal -->
+<div class="modal fade" id="editPopup" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header" style="background-color: #bb9521; color: white;">
+                <h5 class="modal-title">ملاحظة من المركز</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p id="editNoteText" class="text-dark"></p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" data-bs-dismiss="modal">إغلاق</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openEditPopup(note, id) {
+            document.getElementById("editNoteText").textContent = note || "لا توجد ملاحظات";
+            new bootstrap.Modal(document.getElementById('editPopup')).show();
+        }
+
+        const searchInput = document.getElementById('searchInput');
+        const statusFilter = document.getElementById('statusFilter');
+        const rows = document.querySelectorAll('table tbody tr');
+
+        function filterTable() {
+            const query = searchInput.value.toLowerCase().trim();
+            const selectedStatus = statusFilter.value.trim();
+
+            rows.forEach(row => {
+                let rowText = '';
+                row.querySelectorAll('td').forEach((cell, index) => {
+                    if (index !== 5) rowText += cell.innerText.toLowerCase() + ' ';
+                });
+
+                const statusCell = row.querySelector('td[data-col="Status"]');
+                const rowStatus = (statusCell?.dataset.status || "").trim();
+
+                const matchesSearch = rowText.includes(query);
+                const matchesStatus = selectedStatus === "" || rowStatus === selectedStatus;
+
+                row.style.display = (matchesSearch && matchesStatus) ? '' : 'none';
+            });
+        }
+
+        searchInput.addEventListener('input', filterTable);
+        statusFilter.addEventListener('change', filterTable);
+    </script>
+}

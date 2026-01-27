@@ -1,0 +1,286 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+        background-color: #f9f8f6;
+        margin: 0;
+    }
+
+    .login-page {
+        min-height: calc(100vh - 120px);
+        position: relative;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+    }
+
+   
+    /* ====== Logo ====== */
+    .corner-logo {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: clamp(140px, 18vw, 240px);
+        max-width: calc(100vw - 36px);
+        height: auto;
+        z-index: 5;
+        pointer-events: none;
+        object-fit: contain;
+        display: block;
+    }
+
+    /* ====== Card ====== */
+    .login-card {
+        width: min(520px, 92vw);
+        background: #fff;
+        border-radius: 22px;
+        padding: 26px 34px 38px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+        border: 1px solid rgba(31,42,82,0.08);
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ===== Top Tabs ===== */
+    .login-tabs {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+        .login-tabs a {
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            color: #151104;
+            text-decoration: none;
+            font-size: 1rem;
+            position: relative;
+        }
+
+            
+
+        
+        .login-tabs .active {
+            color: #d0a625;
+            font-weight: 900;
+        }
+
+            .login-tabs .active::before {
+                content: "";
+                position: absolute;
+                bottom: -11px;
+                right: 20%;
+                left: 20%;
+                height: 2px;
+                background: #d0a625;
+                border-radius: 2px;
+            }
+
+    .title {
+        font-size: 2rem;
+        margin: 10px 0 24px;
+        text-align: center;
+        color: #0c343e;
+        font-weight: 900;
+    }
+
+    /* ===== Inputs ===== */
+    .aemc-input {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: #f6f7fb;
+        border: 1px solid rgba(31,42,82,0.10);
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+    }
+
+        .aemc-input i {
+            color: #0c343e;
+            font-size: 1.05rem;
+            opacity: .9;
+        }
+
+        .aemc-input input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #111;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+    .text-danger {
+        font-size: .85rem;
+        margin-top: 6px;
+        display: block;
+    }
+
+    .forgot {
+        text-align: left;
+        margin: 6px 0 18px;
+    }
+
+        .forgot a {
+            color: #0c343e;
+            text-decoration: underline;
+            font-size: 0.95rem;
+        }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        padding: 12px;
+        font-size: 1em;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: all 0.25s ease;
+        font-weight: 800;
+    }
+
+    .btn-primary {
+        background-color: #d0a625;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+        .btn-primary:hover {
+            background: #f1e4be;
+            color: #0c343e;
+            transform: translateY(-1px);
+        }
+
+    .btn-secondary {
+        background-color: transparent;
+        border: 1px solid rgba(31,42,82,0.25);
+        color: #0c343e;
+        margin-bottom: 10px;
+    }
+
+        .btn-secondary:hover {
+            background: #f1e4be;
+            color: #0c343e;
+        }
+
+    .divider {
+        text-align: center;
+        margin: 14px 0;
+        color: #7a7a7a;
+        position: relative;
+        font-weight: 700;
+    }
+
+        .divider span {
+            background-color: #fff;
+            padding: 0 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background-color: rgba(0,0,0,0.12);
+        }
+
+        .divider::before {
+            right: 0;
+        }
+
+        .divider::after {
+            left: 0;
+        }
+
+    /* responsive tweaks */
+    @@media (max-width: 768px) {
+        .corner-logo {
+            top: 12px;
+            right: 12px;
+            width: clamp(110px, 34vw, 180px);
+            max-width: calc(100vw - 24px);
+        }
+    }
+
+    @@media (max-width: 420px) {
+        .corner-logo {
+            top: 10px;
+            right: 10px;
+            width: 120px;
+        }
+    }
+</style>
+
+
+<!-- Logo -->
+<img src="~/Images/AEMC-Logo.svg" class="corner-logo" alt="AEMC Logo" />
+
+<div class="login-page">
+    <div class="login-card">
+
+        <!-- الثلاث أزرار فوق -->
+        <div class="login-tabs">
+            <a href="@Url.Action("Index", "Home")">الرئيسية</a>
+            <a href="@Url.Action("Register", "Home")">إنشاء حساب</a>
+            <a href="@Url.Action("Login", "Home")" class="active">تسجيل الدخول</a>
+        </div>
+
+        <h2 class="title">تسجيل دخول</h2>
+
+        <form asp-action="Login" method="post" class="login-form">
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div style="color:red; margin-bottom:12px;">
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            }
+
+            <div class="aemc-input">
+                <i class="bi bi-envelope-fill"></i>
+                <input asp-for="Email" placeholder="البريد الإلكتروني" />
+            </div>
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Email)</span>
+
+            <div class="aemc-input">
+                <i class="bi bi-lock-fill"></i>
+                <input asp-for="Password" type="password" placeholder="كلمة المرور" />
+            </div>
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Password)</span>
+
+            <div class="forgot">
+                <a href="@Url.Action("ResetPassword", "Home")">هل نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" class="btn-primary">تسجيل دخول</button>
+
+            <div class="divider"><span>أو</span></div>
+
+            <a href="@Url.Action("Register", "Home")" class="btn-secondary">إنشاء حساب</a>
+        </form>
+    </div>
+</div>

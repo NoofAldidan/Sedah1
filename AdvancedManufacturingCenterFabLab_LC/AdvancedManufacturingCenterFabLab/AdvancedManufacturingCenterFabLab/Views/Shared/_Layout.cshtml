@@ -1,0 +1,239 @@
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AdvancedManufacturingCenterFabLab</title>
+
+    <link rel="icon" type="image/png" href="~/Images/AEMC-Logo2.svg" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AdvancedManufacturingCenterFabLab.styles.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+    @{
+        var action = (ViewContext.RouteData.Values["action"] as string) ?? "";
+        var controller = (ViewContext.RouteData.Values["controller"] as string) ?? "";
+
+        var userType = Context.Session.GetString("UserType") ?? "";
+        var userName = Context.Session.GetString("UserName") ?? "";
+
+        var authActions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+        "Login", "Register", "ResetPassword", "StepTwoResetPass"
+        };
+
+        var showHeader = (ViewData["ShowHeader"] as bool?) != false;
+        var isAuthPage =
+        authActions.Contains(action) ||
+        action.Contains("Login", StringComparison.OrdinalIgnoreCase) ||
+        action.Contains("Register", StringComparison.OrdinalIgnoreCase) ||
+        action.Contains("Reset", StringComparison.OrdinalIgnoreCase) ||     // يشمل ResetPassword / StepTwoResetPass ... إلخ
+        action.Contains("Forgot", StringComparison.OrdinalIgnoreCase) ||
+        action.Contains("Verify", StringComparison.OrdinalIgnoreCase);
+
+
+        // صفحة الاندكس فقط (Home/Index)
+        var isIndexPage =
+        string.Equals(controller, "Home", StringComparison.OrdinalIgnoreCase)
+        && string.Equals(action, "Index", StringComparison.OrdinalIgnoreCase);
+
+        var isAdmin = string.Equals(userType, "Admin", StringComparison.OrdinalIgnoreCase);
+
+        var reviewerTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+        "المشرف","مشرف",
+        "مدير فني",
+        "فني إنتاج",
+        "لجنة اعتماد","لجنة الاعتماد",
+        "مدقق إداري"
+        };
+
+        var isReviewer = reviewerTypes.Contains(userType);
+        var isClient = !isAdmin && !isReviewer;
+
+        string Active(string c, string a) =>
+        (string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(action, a, StringComparison.OrdinalIgnoreCase))
+        ? "fw-bold text-decoration-underline"
+        : "";
+    }
+
+    @if (showHeader)
+    {
+        // 1) صفحات الدخول / التسجيل / استعادة كلمة المرور
+        if (isAuthPage || isIndexPage)
+        {
+            <header class="amce-header sticky-top">
+                <div class="container-fluid px-4 py-2 d-flex align-items-center justify-content-between">
+
+
+                    <!-- يمين: AEMC + زر الحساب (فقط للاندكس/صفحات الدخول) -->
+                    <div class="d-flex align-items-center gap-3">
+
+                        <!-- AEMC clickable -->
+                        <a class="fw-bold text-white text-decoration-none"
+                           asp-controller="Home" asp-action="Index">
+                            AEMC
+                        </a>
+
+                        <!-- أيقونة + تسجيل دخول/إنشاء حساب (فقط للاندكس) -->
+                        @if (isIndexPage)
+                        {
+                            <a class="text-white text-decoration-none d-flex align-items-center gap-2"
+                               asp-controller="Home" asp-action="Login">
+                                <i class="bi bi-person-circle fs-5"></i>
+                                <span class="fw-semibold">تسجيل الدخول / إنشاء حساب</span>
+                            </a>
+                        }
+
+                    </div>
+
+                    <!-- يسار -->
+                    <span class="text-black-50 small">Advanced Manufacturing Center</span>
+
+                </div>
+            </header>
+
+        }
+
+        // 2) باقي الصفحات: الهيدر الكامل
+        else
+        {
+            <header class="amce-header sticky-top">
+                <div class="container-fluid px-4 py-2 d-flex align-items-center justify-content-between gap-3">
+
+
+
+                    @* Brand حسب الدور *@
+                    @if (isAdmin)
+                    {
+                        <a class="text-decoration-none fw-bold text-white d-flex align-items-center gap-2"
+                           asp-controller="Reviewers" asp-action="Index">
+                            <img src="~/Images/AEMC-Logo2.svg" alt="AEMC" style="height:28px;width:auto;display:block;" />
+                            <span>AEMC</span>
+                        </a>
+                    }
+                    else if (isReviewer)
+                    {
+                        <a class="text-decoration-none fw-bold text-white d-flex align-items-center gap-2"
+                           asp-controller="Home" asp-action="ReviewerHome">
+                            <img src="~/Images/AEMC-Logo2.svg" alt="AEMC" style="height:28px;width:auto;display:block;" />
+                            <span>AEMC</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="text-decoration-none fw-bold text-white d-flex align-items-center gap-2"
+                           asp-controller="Home" asp-action="Home">
+                            <img src="~/Images/AEMC-Logo2.svg" alt="AEMC" style="height:28px;width:auto;display:block;" />
+                            <span>AEMC</span>
+                        </a>
+                    }
+
+                    <nav class="d-flex align-items-center gap-3 flex-wrap">
+                        @if (isAdmin)
+                        {
+                            <a class="text-decoration-none text-white @Active("Reviewers", "Index")"
+                               asp-controller="Reviewers" asp-action="Index">المراجعين</a>
+
+                            <a class="text-decoration-none text-white @Active("Reviewers", "Create")"
+                               asp-controller="Reviewers" asp-action="Create">إضافة مراجع</a>
+
+                            <a class="text-decoration-none text-white @Active("Home", "StatisticalReports")"
+                               asp-controller="Home" asp-action="StatisticalReports">التقارير</a>
+                        }
+                        else if (isReviewer)
+                        {
+                            <a class="text-decoration-none text-white @Active("Home", "ReviewerHome")"
+                               asp-controller="Home" asp-action="ReviewerHome">الرئيسية</a>
+
+                            <a class="text-decoration-none text-white @Active("Home", "StatisticalReports")"
+                               asp-controller="Home" asp-action="StatisticalReports">التقارير</a>
+
+                            <a class="text-decoration-none text-white @Active("Home", "RecentRequests")"
+                               asp-controller="Home" asp-action="RecentRequests">الطلبات</a>
+
+                            <a class="text-decoration-none text-white @Active("Home", "ClosedRequests")"
+                               asp-controller="Home" asp-action="ClosedRequests">المغلقة</a>
+                        }
+                        else
+                        {
+                            <a class="text-decoration-none text-white @Active("Home", "Home")"
+                               asp-controller="Home" asp-action="Home">الرئيسية</a>
+
+                            <a class="text-decoration-none text-white @Active("Home", "CreateRequest1")"
+                               asp-controller="Home" asp-action="CreateRequest1">إنشاء طلب</a>
+
+                            <a class="text-decoration-none text-white @Active("Orders", "MyRequests")"
+                               asp-controller="Orders" asp-action="MyRequests">طلباتي</a>
+
+                            <a class="text-decoration-none text-white @Active("Home", "ClosedRequests")"
+                               asp-controller="Home" asp-action="ClosedRequests">الطلبات المغلقة</a>
+                        }
+                    </nav>
+
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-light dropdown-toggle"
+                                type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            @(string.IsNullOrWhiteSpace(userName) ? "الحساب" : userName)
+                        </button>
+                        <ul class="dropdown-menu text-end">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2"
+                                   asp-controller="Home" asp-action="Profile">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span>الملف الشخصي</span>
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider" /></li>
+
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 text-danger"
+                                   asp-controller="Home" asp-action="Logout">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    <span>تسجيل الخروج</span>
+                                </a>
+                            </li>
+                        </ul>
+
+                    </div>
+
+                </div>
+            </header>
+        }
+    }
+
+    <div class="app-shell">
+        <div class="container-fluid px-4 app-content">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+
+        <footer class="amce-footer border-top">
+            <div class="container">
+                &#64;IAU_KSA | IAU.EDU.SA <br />
+                &copy; 2025 - AdvancedManufacturingCenterFabLab -
+                <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+<!-- Decorations -->
+<img src="~/Images/design2.3.svg" class="decor top-left" alt="" />
+<img src="~/Images/design2.3.svg" class="decor bottom-right" alt="" />
+</html>

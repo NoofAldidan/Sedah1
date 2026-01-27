@@ -1,0 +1,300 @@
+﻿@{
+    ViewData["Title"] = "تعيين كلمة مرور جديدة";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+        background-color: #f9f8f6;
+        margin: 0;
+    }
+
+    .login-page {
+        min-height: calc(100vh - 120px);
+        position: relative;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px 80px; 
+    }
+
+
+    /* ====== Logo ====== */
+    .corner-logo {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        width: 240px;
+        max-width: 26vw;
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    /* ====== Card ====== */
+    .login-card {
+        width: min(520px, 92vw);
+        background: #fff;
+        border-radius: 22px;
+        padding: 26px 34px 34px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+        border: 1px solid rgba(31,42,82,0.08);
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ===== Top Tabs ===== */
+    .login-tabs {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+        .login-tabs a {
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            color: #151104;
+            text-decoration: none;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .login-tabs .active {
+            color: #d0a625;
+            font-weight: 900;
+        }
+
+            .login-tabs .active::before {
+                content: "";
+                position: absolute;
+                bottom: -11px;
+                right: 20%;
+                left: 20%;
+                height: 2px;
+                background: #d0a625;
+                border-radius: 2px;
+            }
+
+    .title {
+        font-size: 2rem;
+        margin: 10px 0 24px;
+        text-align: center;
+        color: #0c343e;
+        font-weight: 900;
+    }
+
+    .subnote {
+        text-align: center;
+        margin: 0 0 18px;
+        color: rgba(12,52,62,.75);
+        font-size: .95rem;
+        line-height: 1.5;
+    }
+
+    /* ===== Inputs ===== */
+    .input-group {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        background: #f6f7fb;
+        border: 1px solid rgba(31,42,82,0.10);
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+    }
+
+        .input-group i {
+            color: #0c343e;
+            font-size: 1.05rem;
+            opacity: .9;
+        }
+
+        .input-group input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #111;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+    /* Buttons */
+    .btn-primary {
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        padding: 12px;
+        font-size: 1em;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: all 0.25s ease;
+        font-weight: 800;
+        background-color: #d0a625;
+        color: #fff;
+        margin-top: 6px;
+    }
+
+        .btn-primary:hover {
+            background: #f1e4be;
+            color: #151104;
+            transform: translateY(-1px);
+        }
+
+    .password-rules {
+        margin: 10px 0 14px; 
+        font-size: .95rem;
+    }
+
+        .password-rules .rule {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(12,52,62,.9);
+            margin-bottom: 10px;
+        }
+
+            .password-rules .rule i {
+                color: #bbb;
+                transition: .2s;
+            }
+
+            .password-rules .rule.valid {
+                color: #2e7d32;
+            }
+
+                .password-rules .rule.valid i {
+                    color: #2e7d32;
+                }
+
+    @@media (max-width: 992px) {
+        .decor {
+            opacity: .22;
+            width: 220px;
+        }
+
+        .corner-logo {
+            width: 200px;
+        }
+
+        .login-card {
+            padding: 32px 22px;
+        }
+    }
+</style>
+
+<!-- Logo -->
+<img src="~/Images/AEMC-Logo.svg" class="corner-logo" alt="AEMC Logo" />
+
+<div class="login-page">
+    <div class="login-card">
+
+        <!-- Tabs -->
+        <div class="login-tabs">
+            <a href="@Url.Action("Index", "Home")">الرئيسية</a>
+            <a href="@Url.Action("Register", "Home")">إنشاء حساب</a>
+            <a href="@Url.Action("Login", "Home")">تسجيل الدخول</a>
+        </div>
+
+        <h2 class="title">تعيين كلمة مرور جديدة</h2>
+
+        <form asp-action="StepTwoResetPass" method="post" class="login-form">
+            <!-- token -->
+            <input type="hidden" name="token" value="@ViewBag.Token" />
+
+            <div class="input-group">
+                <i class="bi bi-lock-fill"></i>
+                <input type="password" id="NewPassword" name="newPassword" placeholder="كلمة المرور الجديدة" required />
+            </div>
+
+            <div class="input-group">
+                <i class="bi bi-lock-fill"></i>
+                <input type="password" id="ConfirmPassword" name="confirmPassword" placeholder="تأكيد كلمة المرور الجديدة" required />
+            </div>
+
+            <!-- Password rules -->
+            <div class="password-rules">
+                <div class="rule" id="rule-length">
+                    <i class="bi bi-check-circle-fill"></i>
+                    8 أحرف على الأقل
+                </div>
+                <div class="rule" id="rule-upper">
+                    <i class="bi bi-check-circle-fill"></i>
+                    يحتوي على حرف كبير
+                </div>
+                <div class="rule" id="rule-number">
+                    <i class="bi bi-check-circle-fill"></i>
+                    يحتوي على رقم
+                </div>
+                <div class="rule" id="rule-special">
+                    <i class="bi bi-check-circle-fill"></i>
+                    يحتوي على رمز خاص
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary">تحديث كلمة المرور</button>
+        </form>
+
+        <!-- Modal -->
+        <div class="modal fade" id="msgModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        @ViewBag.Message
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Modal بدون jQuery
+            var showModal = @((ViewBag.ShowModal ?? false).ToString().ToLower());
+            if (showModal) {
+                var msgModal = new bootstrap.Modal(document.getElementById("msgModal"));
+                msgModal.show();
+            }
+
+            // Password rules live check
+            const passwordInput = document.getElementById("NewPassword");
+
+            const rules = {
+                length: document.getElementById("rule-length"),
+                upper: document.getElementById("rule-upper"),
+                number: document.getElementById("rule-number"),
+                special: document.getElementById("rule-special")
+            };
+
+            if (passwordInput) {
+                passwordInput.addEventListener("input", function () {
+                    const value = passwordInput.value || "";
+
+                    toggleRule(rules.length, value.length >= 8);
+                    toggleRule(rules.upper, /[A-Z]/.test(value));
+                    toggleRule(rules.number, /[0-9]/.test(value));
+                    toggleRule(rules.special, /[^A-Za-z0-9]/.test(value));
+                });
+            }
+
+            function toggleRule(element, isValid) {
+                if (!element) return;
+                if (isValid) element.classList.add("valid");
+                else element.classList.remove("valid");
+            }
+        });
+    </script>
+}

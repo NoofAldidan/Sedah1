@@ -1,0 +1,438 @@
+﻿@{
+    ViewData["Title"] = "إنشاء طلب جديد";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>تقديم طلب جديد</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f8f6;
+            font-family: "Tajawal", sans-serif;
+        }
+
+
+        
+        .title-box {
+            background-color: #bb9521;
+            color: white;
+            padding: 12px 40px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            position: absolute;
+            top: -26px; 
+            right: 40px; 
+            z-index: 5;
+            border-radius: 12px 12px 0 0; 
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+
+        
+        .content-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            width: 85%;
+            margin: 60px auto 40px; 
+            padding: 40px 40px 30px; 
+            position: relative; 
+            overflow: visible; 
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f2a44;
+            border-bottom: 2px solid #bb9521;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #0c343e;
+        }
+
+        input, select, textarea {
+            border-radius: 8px !important;
+            border: 1px solid #ccc;
+        }
+
+        .btn-submit {
+            background-color: #bb9521;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+            .btn-submit:hover {
+                background-color: #0c343e;
+                color: white;
+            }
+
+        .btn-cancel {
+            background-color: #0c343e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+            .btn-cancel:hover {
+                background-color: #bb9521;
+                color: white;
+            }
+
+
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+            .file-list li {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #f2f2f2;
+                padding: 8px 12px;
+                border-radius: 8px;
+                margin-bottom: 6px;
+            }
+
+            .file-list button {
+                border: none;
+                background: #d9534f;
+                color: white;
+                padding: 4px 10px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+                .file-list button:hover {
+                    background: #c9302c;
+                }
+    </style>
+</head>
+<body>
+
+
+    <div class="content-container">
+
+        
+        <div class="title-box">إنشاء طلب جديد</div>
+
+        <form id="requestForm" asp-action="CreateRequest1" method="post" enctype="multipart/form-data">
+
+            <!-- بيانات الجهة -->
+            <div class="mb-4">
+                <div class="section-title">بيانات الجهة التابع لها</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label>اسم الجهة</label>
+                        <input type="text" class="form-control" name="Organization_Name" placeholder="أدخل اسم الجهة" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label>الكلية/الإدارة</label>
+                        <input type="text" class="form-control" name="College" placeholder="أدخل اسم الكلية/الإدارة" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label>القسم</label>
+                        <input type="text" class="form-control" name="Department" placeholder="أدخل اسم القسم" required>
+                    </div>
+
+                    <!-- السجل التجاري + مرفق -->
+                    <div class="col-md-6">
+                        <label>رقم السجل التجاري</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="text" id="CR_Num" class="form-control" name="CR_Num" placeholder="أدخل رقم السجل التجاري" value="@ViewBag.CR_Number_User">
+                            <input type="file" class="form-control" name="CRFile" accept=".pdf,.jpg,.png,.jpeg,.doc,.docx" id="CRFile">
+                            <span class="info-icon" style="cursor:pointer; font-size:1.2rem;" onclick="toggleInfo('crInfo')">🛈</span>
+                        </div>
+                        <small id="crInfo" class="text-muted" style="display:none; margin-top:0.25rem; margin-right: 375px;">
+                            *يرجى رفع نسخة من السجل التجاري الرسمي.
+                        </small>
+                    </div>
+
+                    <!-- الرقم الضريبي + مرفق -->
+                    <div class="col-md-6">
+                        <label>الرقم الضريبي</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="text" id="Tax_Num" class="form-control" name="Tax_Num" placeholder="أدخل الرقم الضريبي" value="@ViewBag.Tax_Number_User">
+                            <input type="file" class="form-control" name="TaxFile" accept=".pdf,.jpg,.png,.jpeg,.doc,.docx" id="TaxFile">
+                            <span class="info-icon" style="cursor:pointer; font-size:1.2rem;" onclick="toggleInfo('taxInfo')">🛈</span>
+                        </div>
+                        <small id="taxInfo" class="text-muted" style="display:none; margin-top:0.25rem; margin-right: 375px;">
+                            *يرجى رفع نسخة من شهادة الرقم الضريبي الرسمية.
+                        </small>
+                    </div>
+
+                    <!-- العنوان الوطني + مرفق -->
+                    <div class="col-md-6">
+                        <label>العنوان الوطني</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="text" class="form-control" name="National_Address" placeholder="أدخل العنوان الوطني" value="@ViewBag.NA_Number_User" required>
+                            <input type="file" class="form-control" name="NationalAddressFile" accept=".pdf,.jpg,.png,.jpeg,.doc,.docx" required>
+                            <span class="info-icon" style="cursor:pointer; font-size:1.2rem;" onclick="toggleInfo('addrInfo')">🛈</span>
+                        </div>
+                        <small id="addrInfo" class="text-muted" style="display:none; margin-top:0.25rem; margin-right: 375px;">
+                            *يرجى رفع نسخة من وثيقة العنوان الوطني.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بيانات المتقدم -->
+            <div class="mb-4">
+                <div class="section-title">بيانات مقدم الطلب</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label>الاسم الكامل</label>
+                        <input type="text" class="form-control" name="Full_Name_Display" value="@ViewBag.Full_Name" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label id="IDLabel"></label>
+                        <input type="text" class="form-control" value="@ViewBag.Job_ID" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" class="form-control" name="Email_Display" value="@ViewBag.Email" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>رقم الجوال</label>
+                        <input type="text" class="form-control" name="Phone_Display" value="@ViewBag.Phone" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>رقم التحويلة</label>
+                        <input type="text" class="form-control" name="Ext_Num_Display" value="@ViewBag.Ext_Num" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>منسوبي الجامعة</label>
+                        <input type="text" class="form-control" name="IsIAU_Display" value="@ViewBag.Affiliation_Status" disabled>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تفاصيل المشروع -->
+            <div class="mb-4">
+                <div class="section-title">تفاصيل المشروع</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label>نوع الخدمة</label>
+                        <select class="form-select" id="SupportType" name="Service_Type" onchange="updateServiceOptions()" required>
+                            <option value="">اختر نوع الخدمة</option>
+                            <option value="3d">طباعة ثلاثية الأبعاد</option>
+                            <option value="laser">نقش ليزر</option>
+                            <option value="cut">قطع</option>
+                            <option value="design">تصميم</option>
+                            <option value="other">خدمة أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>تفاصيل الخدمة</label>
+                        <select class="form-select" id="ServiceDetails" name="ServiceDetails" required>
+                            <option value="">اختر أولاً نوع الخدمة</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>التاريخ المتوقع لتسليم العينة أو تنفيذ المشروع</label>
+                        <input type="date" class="form-control" name="Proposed_Date" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label>وصف تفصيلي للعمل</label>
+                        <textarea class="form-control" name="Description" rows="4" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملفات التصميم -->
+            <div class="mb-4">
+                <div class="section-title">ملفات (STL أو DXF أو AI أو PNG)</div>
+                <input type="file" id="fileInput1" name="FilesUploaded" multiple accept=".stl,.dxf,.ai,.png" hidden>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('fileInput1').click()">إضافة ملفات</button>
+                <ul id="fileList1" class="file-list mt-2"></ul>
+            </div>
+
+            <!-- المرفقات -->
+            <div class="mb-4">
+                <div class="section-title">المرفقات (PDF, JPG, PNG, DOC)</div>
+                <input type="file" id="fileInput2" name="AttachmentsUploaded" multiple accept=".pdf,.jpg,.png,.jpeg,.doc,.docx" hidden>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('fileInput2').click()">إضافة مرفقات</button>
+                <ul id="fileList2" class="file-list mt-2"></ul>
+            </div>
+
+            <!-- الأزرار -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn-submit me-2">إرسال</button>
+                <a href="/Home/Home" class="btn-cancel">إلغاء</a>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            const isIAU = @(ViewBag.IsIAU.ToString().ToLower());
+            const crInput = document.getElementById('CR_Num');
+            const crFile = document.getElementById('CRFile');
+            const taxInput = document.getElementById('Tax_Num');
+            const taxFile = document.getElementById('TaxFile');
+            const idLabel = document.getElementById('IDLabel');
+            const jobID = "@ViewBag.Job_ID";
+
+            if (isIAU) {
+                crInput.removeAttribute('required');
+                crFile.removeAttribute('required');
+                taxInput.removeAttribute('required');
+                taxFile.removeAttribute('required');
+
+                if (jobID.length === 6) idLabel.textContent = "الرقم الوظيفي";
+                else idLabel.textContent = "الرقم الأكاديمي";
+            } else {
+                crInput.setAttribute('required', 'required');
+                crFile.setAttribute('required', 'required');
+                taxInput.setAttribute('required', 'required');
+                taxFile.setAttribute('required', 'required');
+
+                idLabel.textContent = "رقم الهوية";
+            }
+        });
+
+        function updateServiceOptions() {
+            const serviceType = document.getElementById("SupportType").value;
+            const details = document.getElementById("ServiceDetails");
+
+            details.innerHTML = "";
+            details.disabled = false;
+
+            let options = [];
+
+            if (serviceType === "3d") options = ["PLA", "ABS", "PETG", "Resin", "Nylon"];
+            else if (serviceType === "laser") options = ["خشب", "أكريليك", "جلد", "زجاج", "معدن"];
+            else if (serviceType === "cut") options = ["قص خشب", "قص أكريليك", "قص فينيل", "قص قماش"];
+            else if (serviceType === "design") options = ["تصميم ميكانيكي", "تصميم منتج", "تصميم شعار", "نمذجة ثلاثية الأبعاد"];
+            else if (serviceType === "other") {
+                details.disabled = true;
+                const option = document.createElement("option");
+                option.value = "";
+                option.textContent = "يرجى ذكر تفاصيل الخدمة المطلوبة في خانة تفاصيل المشروع";
+                details.appendChild(option);
+                return;
+            }
+
+            if (options.length > 0) {
+                const defaultOption = document.createElement("option");
+                defaultOption.value = "";
+                defaultOption.textContent = "اختر تفاصيل الخدمة";
+                details.appendChild(defaultOption);
+
+                options.forEach(opt => {
+                    const option = document.createElement("option");
+                    option.value = opt;
+                    option.textContent = opt;
+                    details.appendChild(option);
+                });
+            } else {
+                const emptyOption = document.createElement("option");
+                emptyOption.value = "";
+                emptyOption.textContent = "اختر أولاً نوع الخدمة";
+                details.appendChild(emptyOption);
+            }
+        }
+
+        let filesArray1 = [], filesArray2 = [];
+
+        document.getElementById('fileInput1').addEventListener('change', function () {
+            for (const f of this.files) filesArray1.push(f);
+            renderList1();
+            this.value = '';
+        });
+
+        document.getElementById('fileInput2').addEventListener('change', function () {
+            for (const f of this.files) filesArray2.push(f);
+            renderList2();
+            this.value = '';
+        });
+
+        function renderList1() {
+            const list = document.getElementById('fileList1');
+            list.innerHTML = '';
+            filesArray1.forEach((file, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${file.name}</span>
+                    <button type="button" onclick="removeFile1(${index})">حذف</button>`;
+                list.appendChild(li);
+            });
+        }
+
+        function renderList2() {
+            const list = document.getElementById('fileList2');
+            list.innerHTML = '';
+            filesArray2.forEach((file, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${file.name}</span>
+                    <button type="button" onclick="removeFile2(${index})">حذف</button>`;
+                list.appendChild(li);
+            });
+        }
+
+        function removeFile1(index) { filesArray1.splice(index, 1); renderList1(); }
+        function removeFile2(index) { filesArray2.splice(index, 1); renderList2(); }
+
+        function toggleInfo(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'none') ? 'block' : 'none';
+        }
+
+        document.getElementById('requestForm').addEventListener('submit', function (e) {
+            let errors = [];
+            const isIAU = @(ViewBag.IsIAU.ToString().ToLower());
+
+            if (!isIAU) {
+                if (!document.getElementById('CR_Num').value.trim()) errors.push("يرجى إدخال رقم السجل التجاري");
+                if (document.getElementById('CRFile').files.length === 0) errors.push("يرجى رفع ملف السجل التجاري");
+                if (!document.getElementById('Tax_Num').value.trim()) errors.push("يرجى إدخال الرقم الضريبي");
+                if (document.getElementById('TaxFile').files.length === 0) errors.push("يرجى رفع ملف الرقم الضريبي");
+            }
+
+            if (filesArray1.length === 0) errors.push("يرجى إضافة ملفات التصميم");
+            if (filesArray2.length === 0) errors.push("يرجى إضافة المرفقات");
+
+            if (errors.length > 0) {
+                alert(errors.join("\n"));
+                e.preventDefault();
+                return;
+            }
+
+            const fileInput1 = document.getElementById('fileInput1');
+            const dt1 = new DataTransfer();
+            filesArray1.forEach(f => dt1.items.add(f));
+            fileInput1.files = dt1.files;
+
+            const fileInput2 = document.getElementById('fileInput2');
+            const dt2 = new DataTransfer();
+            filesArray2.forEach(f => dt2.items.add(f));
+            fileInput2.files = dt2.files;
+        });
+    </script>
+</body>
+</html>

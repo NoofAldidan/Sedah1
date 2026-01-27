@@ -1,0 +1,348 @@
+﻿@model IEnumerable<AdvancedManufacturingCenterFabLab.Data.User>
+
+@{
+    ViewData["Title"] = "المراجعون";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f9f8f6;
+        font-family: "Tajawal", sans-serif;
+    }
+
+    .tab-title {
+        background-color: #bb9521;
+        color: white;
+        padding: 12px 40px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        display: inline-block;
+        position: absolute;
+        top: -26px;
+        right: 40px;
+        z-index: 5;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    /* الكونتينر */
+    .table-container {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        width: 85%;
+        margin: 60px auto 50px;
+        padding: 55px 40px 30px;
+        position: relative;
+        overflow: visible;
+    }
+
+    /* شريط البحث والفلترة */
+    .filter-bar {
+        width: 100%;
+        background-color: transparent;
+        margin-bottom: 20px;
+    }
+
+    .filter-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .search-box {
+        position: relative;
+        flex: 1;
+    }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 38px 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: "Tajawal", sans-serif;
+            font-size: 0.95rem;
+            background-color: #f8f5ee;
+        }
+
+    .search-icon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1rem;
+        color: #bb9521;
+        pointer-events: none;
+    }
+
+    .filter-wrapper select {
+        flex: 0.4;
+        min-width: 160px;
+        padding: 10px 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-family: "Tajawal", sans-serif;
+        font-size: 0.95rem;
+        background-color: #f8f5ee;
+    }
+
+    /* ===== جدول ===== */
+    /* Responsive */
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+    }
+
+    table.reviewers-table {
+        width: 100%;
+        min-width: 900px; 
+        border-collapse: collapse;
+        text-align: center;
+    }
+
+    thead {
+        background-color: #0c343e;
+        color: white;
+    }
+
+    th, td {
+        padding: 12px;
+        border: 1px solid #ddd;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f8f5ee;
+    }
+
+    tbody tr:nth-of-type(n+1):hover {
+        background-color: #e6dcc7;
+    }
+
+    
+    table.reviewers-table td:nth-child(6),
+    table.reviewers-table th:nth-child(6) {
+        white-space: nowrap;
+    }
+
+    /* الأزرار */
+    .btn-view {
+        background-color: #bb9521;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        padding: 6px 15px;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+        .btn-view:hover {
+            background-color: #0c343e;
+            color: white;
+        }
+
+    /* Pagination */
+    .pagination {
+        gap: 6px;
+        direction: rtl;
+    }
+
+        .pagination .page-link {
+            min-width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            color: #0c343e;
+            border-radius: 8px;
+            border: 1px solid #bb9521;
+            background-color: #fff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .pagination .page-link:hover {
+                background-color: #bb9521;
+                color: #fff;
+                border-color: #bb9521;
+            }
+
+    .page-item.active .page-link {
+        background-color: #0c343e;
+        border-color: #0c343e;
+        color: #fff;
+    }
+
+    .page-item.disabled .page-link {
+        color: #aaa;
+        background-color: #f5f5f5;
+        border-color: #ddd;
+        pointer-events: none;
+    }
+
+    .pagination .page-link i {
+        font-size: 1.1rem;
+    }
+
+    /* Responsive tweaks */
+    @@media (max-width: 768px) {
+        .table-container {
+            width: 94%;
+            padding: 45px 16px 20px;
+        }
+
+        .tab-title {
+            right: 18px;
+            padding: 10px 22px;
+            font-size: 1.05rem;
+            top: -22px;
+        }
+
+        .filter-wrapper {
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1 1 100%;
+        }
+
+        .filter-wrapper select {
+            flex: 1 1 180px;
+        }
+    }
+</style>
+
+<div class="table-container">
+
+    <div class="tab-title">المراجعين</div>
+
+    <!-- شريط البحث + الفلترة + زر الإضافة -->
+    <div class="filter-bar">
+        <div class="filter-wrapper">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن اسم المراجع...">
+                <span class="search-icon"><i class="bi bi-search"></i></span>
+            </div>
+
+            <select id="statusFilter">
+                <option value="">كل الأنواع</option>
+                <option value="مشرف">مشرف</option>
+                <option value="مدير فني">مدير فني</option>
+                <option value="فني إنتاج">فني إنتاج</option>
+                <option value="لجنة الاعتماد">لجنة الاعتماد</option>
+            </select>
+
+            <a href="/Reviewers/Create"
+               class="btn"
+               style="background:#0c343e;color:white;white-space:nowrap;">
+                + إضافة مراجع
+            </a>
+        </div>
+    </div>
+
+    <!--  Wrapper للسكرول -->
+    <div class="table-scroll">
+        <table class="reviewers-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>اسم المراجع</th>
+                    <th>نوع المراجع</th>
+                    <th>رقم الجوال</th>
+                    <th>الهاتف</th>
+                    <th>البريد الإلكتروني</th>
+                    <th>تعديل / حذف</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ID</td>
+                        <td>@item.Full_Name</td>
+                        <td>@item.User_Type</td>
+                        <td>@item.Ext_Num</td>
+                        <td>@item.Phone</td>
+                        <td>@item.Email</td>
+                        <td>
+                            <a href="/Reviewers/Edit/@item.ID" class="btn-view">تعديل</a>
+                            <a href="/Reviewers/Delete/@item.ID" class="btn-view"
+                               onclick="return confirm('هل أنت متأكد من الحذف؟')">حذف</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage - 1)">
+                        <i class="bi bi-chevron-right"></i>
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+                    <a class="page-link" href="?page=@(ViewBag.CurrentPage + 1)">
+                        <i class="bi bi-chevron-left"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    }
+
+</div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+
+    function filterTable() {
+        const query = (searchInput.value || "").toLowerCase().trim();
+        const selectedStatus = (statusFilter.value || "").trim();
+
+        const rows = document.querySelectorAll("tbody tr");
+
+        rows.forEach(row => {
+            let combined = "";
+            const cells = row.querySelectorAll("td");
+
+            cells.forEach((cell, i) => {
+                if (i !== 6)
+                    combined += (cell.innerText || "").toLowerCase() + " ";
+            });
+
+            const rowType = (cells[2]?.innerText || "").trim();
+            const matchSearch = combined.includes(query);
+            const matchStatus = selectedStatus === "" || rowType === selectedStatus;
+
+            row.style.display = (matchSearch && matchStatus) ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    statusFilter.addEventListener('change', filterTable);
+
+    searchInput.addEventListener('keyup', function (e) {
+        if (e.key === "Enter") filterTable();
+    });
+</script>

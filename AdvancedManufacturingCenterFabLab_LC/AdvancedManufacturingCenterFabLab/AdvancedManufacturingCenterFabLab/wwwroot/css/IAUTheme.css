@@ -1,0 +1,226 @@
+/* =========================================================
+   IAU Unified Theme – Clean & RTL
+   Colors: Navy #1f2a52 | Gold #b5953f | Beige #f7f3e8
+   Font: Tajawal
+========================================================= */
+
+/* ----------- Global ----------- */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', sans-serif;
+    background-color: #f9f8f6;
+    direction: rtl;
+}
+
+/* ----------- Sidebar ----------- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 240px;
+    height: 100%;
+    background-color: #1f2a52;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.sidebar-logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.system-title {
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+}
+
+    .sidebar-menu li {
+        width: 100%;
+    }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+            .sidebar-menu li a:hover {
+                background-color: #b5953f;
+                color: #fff;
+            }
+
+/* ----------- Main Area ----------- */
+.main-area {
+    margin-right: 240px; /* space for sidebar */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ----------- Header ----------- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1f2a52;
+    color: white;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.header-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.header-right {
+    position: relative;
+}
+
+.user-icon {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .user-icon:hover {
+        color: #b5953f;
+    }
+
+/* ----------- User Menu ----------- */
+.user-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 220px;
+    background: #1f2a52;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 9999;
+    text-align: right;
+}
+
+    .user-menu p {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .user-menu hr {
+        border: none;
+        border-top: 1px solid #b5953f;
+        margin: 12px 0;
+    }
+
+    .user-menu a {
+        font-size: 0.95rem;
+        color: #b5953f;
+        font-weight: bold;
+        text-decoration: none;
+        margin-left: 12px;
+    }
+
+        .user-menu a:hover {
+            text-decoration: underline;
+        }
+
+/* ----------- Page Content ----------- */
+.page-content {
+    padding: 30px;
+    background-color: #f7f3e8;
+    flex: 1;
+}
+
+/* ----------- Footer ----------- */
+.main-footer {
+    background-color: #1f2a52;
+    color: white;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* ----------- Buttons ----------- */
+button {
+    background-color: #1f2a52;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    button:hover {
+        background-color: #b5953f;
+    }
+
+/* ----------- Responsive ----------- */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-area {
+        margin-right: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 10px 0;
+    }
+
+    .main-area {
+        margin: 0;
+    }
+
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-content {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,378 @@
+﻿@model AdvancedManufacturingCenterFabLab.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "إنشاء حساب";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+        background-color: #f9f8f6;
+        margin: 0;
+    }
+
+    .login-page {
+        min-height: calc(100vh - 120px);
+        position: relative;
+        overflow: visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+    }
+
+    
+
+    /* ====== Logo ====== */
+    .corner-logo {
+        position: fixed;
+        top: 18px;
+        right: 18px;
+        width: 240px;
+        max-width: 26vw;
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    /* ====== Card ====== */
+    .login-card {
+        width: min(520px, 92vw);
+        background: #fff;
+        border-radius: 22px;
+        padding: 26px 34px 38px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+        border: 1px solid rgba(31,42,82,0.08);
+        position: relative;
+        z-index: 2;
+    }
+
+    /* ===== Top Tabs ===== */
+    .login-tabs {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 22px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+        .login-tabs a {
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            color: #151104;
+            text-decoration: none;
+            font-size: 1rem;
+            position: relative;
+        }
+
+  
+        .login-tabs .active {
+            color: #d0a625;
+            font-weight: 900;
+        }
+
+            .login-tabs .active::before {
+                content: "";
+                position: absolute;
+                bottom: -11px;
+                right: 20%;
+                left: 20%;
+                height: 2px;
+                background: #d0a625;
+                border-radius: 2px;
+            }
+
+    .title {
+        font-size: 2rem;
+        margin: 10px 0 24px;
+        text-align: center;
+        color: #0c343e;
+        font-weight: 900;
+    }
+
+    /* ===== Inputs ===== */
+    .aemc-input {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        background: #f6f7fb;
+        border: 1px solid rgba(31,42,82,0.10);
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 16px;
+    }
+
+        .aemc-input i {
+            color: #0c343e;
+            font-size: 1.05rem;
+            opacity: .9;
+        }
+
+        .aemc-input input, .aemc-input select {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #111;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+    .text-danger {
+        font-size: .85rem;
+        margin-top: 6px;
+        display: block;
+    }
+
+    /* Notes */
+    .field-note {
+        display: block;
+        margin: -8px 0 14px;
+        color: rgba(12,52,62,.85);
+        font-size: .9rem;
+        line-height: 1.3;
+    }
+
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        padding: 12px;
+        font-size: 1em;
+        cursor: pointer;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+        transition: all 0.25s ease;
+        font-weight: 800;
+    }
+
+    .btn-primary {
+        background-color: #d0a625;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+        .btn-primary:hover {
+            background: #f1e4be;
+            color: #0c343e;
+            transform: translateY(-1px);
+        }
+
+    .btn-secondary {
+        background-color: transparent;
+        border: 1px solid rgba(31,42,82,0.25);
+        color: #0c343e;
+        margin-bottom: 10px;
+    }
+
+        .btn-secondary:hover {
+            background: #f1e4be;
+            color: #0c343e;
+        }
+
+    .divider {
+        text-align: center;
+        margin: 14px 0;
+        color: #7a7a7a;
+        position: relative;
+        font-weight: 700;
+    }
+
+        .divider span {
+            background-color: #fff;
+            padding: 0 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background-color: rgba(0,0,0,0.12);
+        }
+
+        .divider::before {
+            right: 0;
+        }
+
+        .divider::after {
+            left: 0;
+        }
+
+    /* Password rules */
+    .password-rules {
+        margin: 8px 0 18px;
+        font-size: .95rem;
+    }
+
+        .password-rules .rule {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(12,52,62,.9);
+            margin-bottom: 10px;
+        }
+
+            .password-rules .rule i {
+                color: #bbb; 
+                transition: .2s;
+            }
+
+            .password-rules .rule.valid {
+                color: #2e7d32;
+            }
+
+                .password-rules .rule.valid i {
+                    color: #2e7d32;
+                }
+
+    /* Responsive */
+    @@media (max-width: 992px) {
+        .decor {
+            opacity: .22;
+            width: 220px;
+        }
+
+        .corner-logo {
+            width: 200px;
+        }
+
+        .login-card {
+            padding: 32px 22px;
+        }
+    }
+</style>
+
+
+<!-- Logo -->
+<img src="~/Images/AEMC-Logo.svg" class="corner-logo" alt="AEMC Logo" />
+
+<div class="login-page">
+    <div class="login-card">
+
+        <!-- الثلاث أزرار فوق -->
+        <div class="login-tabs">
+            <a href="@Url.Action("Index", "Home")">الرئيسية</a>
+            <a href="@Url.Action("Register", "Home")" class="active">إنشاء حساب</a>
+            <a href="@Url.Action("Login", "Home")">تسجيل الدخول</a>
+        </div>
+
+        <h2 class="title">إنشاء حساب</h2>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div style="color:red; background:#fff3f3; padding:10px; border-radius:12px; margin-bottom:15px; border:1px solid rgba(255,0,0,.12);">
+                @ViewBag.ErrorMessage
+            </div>
+        }
+
+        <form asp-action="Register" method="post" class="register-form">
+
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.FullName)</span>
+            <div class="aemc-input">
+                <i class="bi bi-person-fill"></i>
+                <input type="text" asp-for="FullName" placeholder="الاسم الكامل" />
+            </div>
+
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Email)</span>
+            <div class="aemc-input">
+                <i class="bi bi-envelope-fill"></i>
+                <input type="email" asp-for="Email" id="Email" placeholder="البريد الإلكتروني" />
+            </div>
+
+            @if (ViewBag.UniversityNote != null)
+            {
+                <small class="field-note">@ViewBag.UniversityNote</small>
+            }
+            <small class="field-note">إذا كان بريدك من منسوبي الجامعة، يجب أن يكون الامتداد @@iau.edu.sa</small>
+
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Phone)</span>
+            <div class="aemc-input">
+                <i class="bi bi-telephone-fill"></i>
+                <input type="text" asp-for="Phone" placeholder="رقم الجوال" />
+            </div>
+
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.ExtNum)</span>
+            <div class="aemc-input">
+                <i class="bi bi-telephone-plus-fill"></i>
+                <input type="text" asp-for="ExtNum" placeholder="رقم التحويلة" />
+            </div>
+
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.Password)</span>
+            <div class="aemc-input">
+                <i class="bi bi-lock-fill"></i>
+                <input type="password" asp-for="Password" id="Password" placeholder="كلمة المرور" />
+            </div>
+
+            <span class="text-danger">@Html.ValidationMessageFor(m => m.ConfirmPassword)</span>
+            <div class="aemc-input">
+                <i class="bi bi-lock-fill"></i>
+                <input type="password" asp-for="ConfirmPassword" placeholder="تأكيد كلمة المرور" />
+            </div>
+
+            <!-- Password rules -->
+            <div class="password-rules">
+                <div class="rule" id="rule-length">
+                    <i class="bi bi-check-circle-fill"></i>
+                    8 أحرف على الأقل
+                </div>
+                <div class="rule" id="rule-upper">
+                    <i class="bi bi-check-circle-fill"></i>
+                    يحتوي على حرف كبير
+                </div>
+                <div class="rule" id="rule-number">
+                    <i class="bi bi-check-circle-fill"></i>
+                    يحتوي على رقم
+                </div>
+                <div class="rule" id="rule-special">
+                    <i class="bi bi-check-circle-fill"></i>
+                    يحتوي على رمز خاص
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary">إنشاء حساب</button>
+
+            <div class="divider"><span>أو</span></div>
+
+            <a href="@Url.Action("Login", "Home")" class="btn-secondary">تسجيل الدخول</a>
+        </form>
+
+    </div>
+</div>
+
+<script>
+    const passwordInput = document.getElementById("Password");
+
+    const rules = {
+        length: document.getElementById("rule-length"),
+        upper: document.getElementById("rule-upper"),
+        number: document.getElementById("rule-number"),
+        special: document.getElementById("rule-special")
+    };
+
+    if (passwordInput) {
+        passwordInput.addEventListener("input", function () {
+            const value = passwordInput.value || "";
+
+            toggleRule(rules.length, value.length >= 8);
+            toggleRule(rules.upper, /[A-Z]/.test(value));
+            toggleRule(rules.number, /[0-9]/.test(value));
+            toggleRule(rules.special, /[^A-Za-z0-9]/.test(value));
+        });
+    }
+
+    function toggleRule(element, isValid) {
+        if (!element) return;
+        if (isValid) element.classList.add("valid");
+        else element.classList.remove("valid");
+    }
+</script>

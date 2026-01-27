@@ -1,0 +1,239 @@
+﻿@{
+    ViewData["Title"] = "الطلبات الحالية";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>الطلبات الحالية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f8f6;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        header {
+            padding: 10px 40px;
+        }
+
+        .iau-logo {
+            max-height: 200px; 
+            height: auto; 
+        }
+
+        .title-box {
+            background-color: #b58d2b;
+            color: white;
+            padding: 10px 40px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: inline-block;
+            border-radius: 4px 0 0 4px;
+            margin-top: 20px;
+        }
+
+        .table-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            width: 85%;
+            margin: 50px auto;
+            padding: 30px 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        thead {
+            background-color: #1f2a44;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f5ee;
+        }
+
+        tr:hover {
+            background-color: #e6dcc7;
+        }
+
+        .btn-view {
+            background-color: #b58d2b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 6px 15px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+            .btn-view:hover {
+                background-color: #1f2a44;
+                color: white;
+            }
+
+        footer {
+            background-color: #1f2a44;
+            color: white;
+            text-align: center;
+            padding: 8px 0;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+            footer a {
+                color: white;
+                text-decoration: none;
+                margin: 0 10px;
+            }
+
+        .home-icon {
+            position: absolute;
+            left: 40px;
+            top: 30px;
+            color: #1f2a44;
+            font-size: 1.5rem;
+        }
+
+
+        /* شريط البحث والفلترة */
+        .filter-bar {
+            width: 100%;
+            background-color: transparent; 
+            margin-bottom: 20px;
+        }
+
+        .filter-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+        }
+
+        /* خانة البحث مع الأيقونة */
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+            .search-box input {
+                width: 100%;
+                padding: 10px 38px 10px 12px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-family: "Tajawal", sans-serif;
+                font-size: 0.95rem;
+                background-color: #f8f5ee;
+            }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: #b58d2b;
+            pointer-events: none;
+        }
+
+        /* قائمة الفلترة */
+        .filter-wrapper select {
+            flex: 0.4;
+            min-width: 160px;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: "Tajawal", sans-serif;
+            font-size: 0.95rem;
+            background-color: #f8f5ee;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header class="d-flex justify-content-between align-items-center position-relative">
+        <div class="text-end pe-5">
+            <span class="title-box">الطلبات الحالية</span>
+        </div>
+        <img src="~/Images/Logo.png" alt="IAU Logo" class="iau-logo">
+        <a href="/Home/Index" class="home-icon"><i class="bi bi-house-fill"></i></a>
+    </header>
+
+
+
+    <!-- شريط البحث والفلترة -->
+    <div class="table-container">
+        <div class="filter-bar">
+            <div class="filter-wrapper">
+                <!-- خانة البحث -->
+                <div class="search-box">
+                    <input type="text" placeholder="ابحث هنا...">
+                    <span class="search-icon"><i class="bi bi-search"></i></span>
+                </div>
+
+                <!-- قائمة الفلترة (مثال حسب الحالة) -->
+                <select>
+                    <option value="">الكل</option>
+                    <option value="قيد المراجعة">قيد المراجعة</option>
+                    <option value="مقبول">مقبول</option>
+                    <option value="مرفوض">مرفوض</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- جدول الطلبات -->
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم الطلب</th>
+                    <th>عنوان الطلب</th>
+                    <th>اسم المتقدم</th>
+                    <th>الكلية</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                    <th>إجراء</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>00123</td>
+                    <td>طلب دعم بحثي</td>
+                    <td>أفنان محمد</td>
+                    <td>كلية العلوم</td>
+                    <td>قيد المراجعة</td>
+                    <td>2025/10/28</td>
+                    <td><a href="/Requests/View/00123" class="btn-view">عرض</a></td>
+                </tr>
+                <tr>
+                    <td>00124</td>
+                    <td>طلب شراء أجهزة</td>
+                    <td>سارة أحمد</td>
+                    <td>كلية الطب</td>
+                    <td>مقبول</td>
+                    <td>2025/10/25</td>
+                    <td><a href="/Requests/View/00124" class="btn-view">عرض</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.js"></script>
+</body>
+</html>
+

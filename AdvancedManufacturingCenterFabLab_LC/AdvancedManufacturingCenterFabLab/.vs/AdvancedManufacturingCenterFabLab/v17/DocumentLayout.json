@@ -1,0 +1,612 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\recentrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\recentrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\orders\\myrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\orders\\myrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\view_application_technicaldirector.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\view_application_technicaldirector.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\viewrequest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\viewrequest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\view_application_accreditationcommittee.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\view_application_accreditationcommittee.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\view_application_supervisor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\view_application_supervisor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\reviewerhome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\reviewerhome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/01_D3_FDLGWL2_SQLEXPRESS/AMCE/True/SqlTable/dbo.Order.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\view_application_applicant.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\view_application_applicant.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\view_application_productiontechnician.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\view_application_productiontechnician.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\closedrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\closedrequests.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\reviewers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\reviewers\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\controllers\\reviewerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\controllers\\reviewerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\requestslist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\requestslist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\addreviewer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\addreviewer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\createrequest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\createrequest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\editreviewer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\editreviewer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\wwwroot\\lib\\jquery\\dist\\jquery.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\wwwroot\\lib\\jquery\\dist\\jquery.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\home.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\editrequest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\editrequest.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\printinvoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\printinvoice.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\reviewers\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\reviewers\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|c:\\users\\nkaldidan\\source\\repos\\advancedmanufacturingcenterfablab\\advancedmanufacturingcenterfablab\\views\\home\\reviewers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9EE323BD-5FA0-4DA9-9E40-0B7ED7132CCF}|AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab.csproj|solutionrelative:advancedmanufacturingcenterfablab\\views\\home\\reviewers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAFcDAAAAAAAAAAAewGkDAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-03T11:08:36.98Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ReviewerHome.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ReviewerHome.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ReviewerHome.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ReviewerHome.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ReviewerHome.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T09:41:32.281Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "View_Application_AccreditationCommittee.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_AccreditationCommittee.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_AccreditationCommittee.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_AccreditationCommittee.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_AccreditationCommittee.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAewC4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-24T09:06:35.856Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ViewRequest.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ViewRequest.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ViewRequest.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ViewRequest.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ViewRequest.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAewDAAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-24T10:40:46.617Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RecentRequests.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\RecentRequests.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\RecentRequests.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\RecentRequests.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\RecentRequests.cshtml",
+              "ViewState": "AgIAAFMBAAAAAAAAAAAAABsBAAD7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T09:03:44.965Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "View_Application_TechnicalDirector.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_TechnicalDirector.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_TechnicalDirector.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_TechnicalDirector.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_TechnicalDirector.cshtml",
+              "ViewState": "AgIAADoAAAAAAAAAAAAewEwAAACeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-24T09:07:10.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MyRequests.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Orders\\MyRequests.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Orders\\MyRequests.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Orders\\MyRequests.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Orders\\MyRequests.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAAAYBAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T09:37:59.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "View_Application_Supervisor.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Supervisor.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Supervisor.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Supervisor.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Supervisor.cshtml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAewC4AAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T06:48:50.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "dbo.Order [Data]",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/01_D3_FDLGWL2_SQLEXPRESS/AMCE/True/SqlTable/dbo.Order.sql",
+              "ToolTip": "dbo.Order [Data]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-30T10:29:46.363Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OrdersController.cs",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Controllers\\OrdersController.cs",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Controllers\\OrdersController.cs",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Controllers\\OrdersController.cs",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Controllers\\OrdersController.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAIBCwE0AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T08:20:57.291Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "View_Application_Applicant.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Applicant.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Applicant.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Applicant.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_Applicant.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAIA5wMQBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T05:17:15.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "View_Application_ProductionTechnician.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_ProductionTechnician.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_ProductionTechnician.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_ProductionTechnician.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\View_Application_ProductionTechnician.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABEAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T06:48:46.515Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ClosedRequests.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ClosedRequests.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ClosedRequests.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ClosedRequests.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ClosedRequests.cshtml",
+              "ViewState": "AgIAAPIAAAAAAAAAAAA4wA0BAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T07:58:55.702Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Models\\Order.cs",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Models\\Order.cs",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Models\\Order.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAABIwBkAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T06:16:56.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ReviewersController.cs",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Controllers\\ReviewersController.cs",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Controllers\\ReviewersController.cs",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Controllers\\ReviewersController.cs",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Controllers\\ReviewersController.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAkwE4AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-21T10:13:24.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADcAAAAAAAAAAAA4wD8AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-23T07:06:50.847Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AddReviewer.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\AddReviewer.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\AddReviewer.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\AddReviewer.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\AddReviewer.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T05:17:31.888Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Index.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Index.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Index.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Index.cshtml",
+              "ViewState": "AgIAALIAAAAAAAAAAIBBwMQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T09:33:55.927Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CreateRequest.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\CreateRequest.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\CreateRequest.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\CreateRequest.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\CreateRequest.cshtml",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAAAMMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T08:20:51.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "RequestsList.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\RequestsList.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\RequestsList.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\RequestsList.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\RequestsList.cshtml",
+              "ViewState": "AgIAALcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-29T07:55:54.32Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "bootstrap.bundle.js.map",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAACxbQAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-12-29T07:47:31.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "bootstrap.bundle.js",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+              "ViewState": "AgIAAPkCAAAAAAAAAAAwwAUDAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-24T09:53:47.545Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "EditReviewer.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\EditReviewer.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\EditReviewer.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\EditReviewer.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\EditReviewer.cshtml",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAAAKUAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T08:20:54.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "jquery.js",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+              "ViewState": "AgIAAJIDAAAAAAAAAAAAAJIDAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-25T09:03:32.73Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "EditRequest.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\EditRequest.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\EditRequest.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\EditRequest.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\EditRequest.cshtml",
+              "ViewState": "AgIAALIBAAAAAAAAAAAiwL4BAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-25T07:44:15.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Home.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Home.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Home.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Home.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Home.cshtml",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAAAOAAAAA/AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T10:41:22.5Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAxwFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-25T06:16:07.491Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "PrintInvoice.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\PrintInvoice.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\PrintInvoice.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\PrintInvoice.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\PrintInvoice.cshtml",
+              "ViewState": "AgIAAKwAAAAAAAAAAAAswL8AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-24T10:05:40.587Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ResetPassword.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\ResetPassword.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\ResetPassword.cshtml",
+              "ViewState": "AgIAAPgAAAAAAAAAAAAUwB4BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-23T06:53:33.969Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Edit.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Edit.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Reviewers\\Edit.cshtml",
+              "ViewState": "AgIAAFUAAAAAAAAAAADgv18AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T09:34:18.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Login.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Login.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Login.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Login.cshtml",
+              "ViewState": "AgIAAMwAAAAAAAAAAAAIwPIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-23T06:51:35.961Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\appsettings.Development.json",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-22T07:48:58.801Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAUwH8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-18T11:10:28.687Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Reviewers.cshtml",
+              "DocumentMoniker": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Reviewers.cshtml",
+              "RelativeDocumentMoniker": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Reviewers.cshtml",
+              "ToolTip": "C:\\Users\\nkaldidan\\source\\repos\\AdvancedManufacturingCenterFabLab\\AdvancedManufacturingCenterFabLab\\Views\\Home\\Reviewers.cshtml",
+              "RelativeToolTip": "AdvancedManufacturingCenterFabLab\\Views\\Home\\Reviewers.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-21T10:41:21.268Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1202,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

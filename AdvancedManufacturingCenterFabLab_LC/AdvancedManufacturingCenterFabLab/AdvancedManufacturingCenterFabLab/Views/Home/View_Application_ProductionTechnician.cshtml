@@ -1,0 +1,604 @@
+﻿@model AdvancedManufacturingCenterFabLab.Data.Order
+
+
+@{
+    ViewData["Title"] = "عرض الطلب - فني إنتاج";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var designFiles = !string.IsNullOrEmpty(Model?.Files)
+        ? Model.Files.Split(';').ToList()
+        : new List<string>();
+    var attachments = !string.IsNullOrEmpty(Model?.Attachments)
+        ? Model?.Attachments.Split(';').ToList()
+        : new List<string>();
+
+    string crFile = Model?.CR_File ?? "";
+    string taxFile = Model?.Tax_File ?? "";
+    string nationalAddress = Model?.National_Address_File ?? "";
+
+    var allStatuses = new List<string>
+    {
+        "جدولة التصنيع",
+        "بدء التصنيع",
+        "جاهز للتسليم",
+        // "تسليم المنتج للعميل",
+        "تم تسليم المنتج للعميل"
+    };
+
+    int currentIndex = allStatuses.IndexOf(Model.Status);
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>عرض الطلب - فني إنتاج</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f9f8f6;
+            font-family: "Tajawal", sans-serif;
+        }
+
+        .tab-title {
+            background-color: #bb9521;
+            color: white;
+            padding: 12px 40px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            position: absolute;
+            top: -26px;
+            right: 40px;
+            z-index: 5;
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+
+        .title-box {
+            background-color: #0c343e;
+            color: white;
+            padding: 10px 40px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: inline-block;
+            border-radius: 4px 0 0 4px;
+            margin-top: 20px;
+        }
+
+        .content-container {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            width: 85%;
+            margin: 40px auto;
+            padding: 55px 40px 30px; 
+            display: flex;
+            gap: 30px;
+            flex-direction: row-reverse;
+            position: relative; 
+            overflow: visible;
+        }
+
+        .left-box {
+            width: 300px;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0c343e;
+            border-bottom: 2px solid #bb9521;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #0c343e;
+        }
+
+        input, select, textarea {
+            border-radius: 8px !important;
+            border: 1px solid #ccc;
+            background-color: #e9ecef;
+        }
+
+        .file-category {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            background: #fff;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            border: 1px solid #ddd;
+        }
+
+            .file-item a {
+                text-decoration: none;
+                color: #0c343e;
+                font-weight: bold;
+            }
+
+        .file-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+            .file-list li {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: #f2f2f2;
+                padding: 8px 12px;
+                border-radius: 8px;
+                margin-bottom: 6px;
+            }
+
+                .file-list li button {
+                    border: none;
+                    background: #0c343e;
+                    color: white;
+                    padding: 4px 10px;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 14px;
+                }
+
+                    .file-list li button:hover {
+                        background: #bb9521;
+                    }
+
+        .btn-submit {
+            background-color: #bb9521;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+            .btn-submit:hover {
+                background-color: #0c343e;
+            }
+
+        .btn-cancel {
+            background-color: #0c343e;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            font-weight: bold;
+            text-decoration: none !important;
+        }
+
+            .btn-cancel:hover {
+                background-color: #bb9521;
+                color: white;
+            }
+
+        .status-bar-container {
+            width: 85%; 
+            margin: 50px auto;
+            display: block; 
+            justify-content: center; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%; 
+            justify-content: center;
+            text-align: center; 
+        }
+
+        .step-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+            z-index: 2; 
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            line-height: 35px;
+            border-radius: 50%;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ccc;
+            color: #666;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .step.completed .step-number {
+            background-color: #4f7f5f;
+            color: white;
+        }
+
+        .step.current .step-number {
+            background-color: #bb9521;
+            color: white;
+        }
+
+        .step-label {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            text-align: center;
+            font-weight: bold; 
+        }
+
+        .step-line {
+            height: 4px;
+            flex: 1; 
+            background-color: #ccc;
+        }
+
+        .completed-line {
+            background-color: #4f7f5f;
+        }
+
+        .status-legend {
+            width: 85%;
+            margin: 15px auto 0 auto;
+            display: flex;
+            justify-content: flex-start; 
+            gap: 25px;
+            font-size: 14px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-box {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+            .legend-box.completed {
+                background-color: #4f7f5f;
+            }
+
+            .legend-box.current {
+                background-color: #bb9521;
+            }
+
+    </style>
+</head>
+<body>
+
+    <div class="status-bar-container">
+        <div class="status-bar">
+
+            @for (int i = 0; i < allStatuses.Count; i++)
+            {
+                var status = allStatuses[i];
+                var stepClass = "";
+
+                if (i < currentIndex)
+                    stepClass = "completed";
+                else if (i == currentIndex)
+                    stepClass = "current";
+                else
+                    stepClass = "upcoming";
+
+                <div class="step-wrapper">
+                    <div class="step @stepClass">
+                        <span class="step-number">@(@i + 1)</span>
+                        <span class="step-label">@status</span>
+                    </div>
+                    @if (i < allStatuses.Count - 1)
+                    {
+                        <div class="step-line @(i < currentIndex ? "completed-line" : "")"></div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="status-legend">
+        <div class="legend-item">
+            <span class="legend-box completed"></span>
+            <span>تم الاكتمال</span>
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-box current"></span>
+            <span>قيد التنفيذ</span>
+        </div>
+    </div>
+
+    <!-- المحتوى -->
+    <div class="content-container">
+
+        
+        <div class="tab-title">عرض الطلب - فني إنتاج</div>
+
+        <!-- عرض الطلب -->
+        <div class="flex-grow-1">
+            <!-- بيانات الجهة -->
+            <div class="mb-4">
+                <div class="section-title">بيانات الجهة التابع لها</div>
+                <div class="row g-3">
+                    <div class="col-md-6"><label>اسم الجهة التابع لها</label><input type="text" class="form-control" value="@Model.Organization_Name" disabled></div>
+                    <div class="col-md-6"><label>الكلية</label><input type="text" class="form-control" value="@Model.College" disabled></div>
+                    <div class="col-md-6"><label>القسم</label><input type="text" class="form-control" value="@Model.Department" disabled></div>
+                    <div class="col-md-6"><label>رقم السجل التجاري</label><input type="text" class="form-control" value="@Model.CR_Num" disabled></div>
+                    <div class="col-md-6"><label>الرقم الضريبي</label><input type="text" class="form-control" value="@Model.Tax_Num" disabled></div>
+                    <div class="col-md-6"><label>العنوان الوطني</label><input class="form-control" value="@Model.National_Address" disabled></div>
+                </div>
+            </div>
+
+            <!-- بيانات المتقدم -->
+            <div class="mb-4">
+                <div class="section-title">بيانات مقدم الطلب</div>
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label>الاسم الكامل</label>
+                        <input type="text" class="form-control" name="Full_Name_Display" value="@ViewBag.Full_Name" disabled>
+                    </div>
+
+                    <!-- الهوية أو الرقم الوظيفي/الأكاديمي -->
+                    <div class="col-md-6">
+                        <label id="IDLabel"></label>
+                        <input type="text" class="form-control" value="@ViewBag.Job_ID" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" class="form-control" name="Email_Display" value="@ViewBag.Email" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>رقم الجوال</label>
+                        <input type="text" class="form-control" name="Phone_Display" value="@ViewBag.Phone" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>رقم التحويلة</label>
+                        <input type="text" class="form-control" name="Ext_Num_Display" value="@ViewBag.Ext_Num" disabled>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>منسوبي الجامعة</label>
+                        <input type="text" class="form-control" name="IsIAU_Display" value="@ViewBag.Affiliation_Status" disabled>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- تفاصيل المشروع -->
+            <div class="mb-4">
+                <div class="section-title">تفاصيل المشروع</div>
+                <div class="row g-3">
+                    <div class="col-md-6"><label>نوع الخدمة</label><input type="text" class="form-control" value="@Model.Service_Type" disabled></div>
+                    <div class="col-md-6"><label>تفاصيل الخدمة</label><input type="text" class="form-control" value="@Model.ServiceDetails" disabled></div>
+                    <div class="col-md-6"><label>التاريخ المتوقع لتسليم العينة أو تنفيذ المشروع</label><input type="text" class="form-control" value="@Model.Proposed_Date?.ToString("yyyy-MM-dd")" disabled></div>
+                    <div class="col-12"><label>وصف تفصيلي للعمل</label><textarea class="form-control" rows="4" disabled>@Model.Description</textarea></div>
+                </div>
+            </div>
+
+            <!-- الملفات حسب الأنواع -->
+            <div class="mb-4">
+                <div class="section-title">الملفات والمرفقات</div>
+
+                @* السجل التجاري *@
+                <div class="file-category">
+                    <div class="fw-bold mb-2">السجل التجاري</div>
+                    @if (string.IsNullOrEmpty(Model.CR_File))
+                    {
+                        <div class="text-muted">لا يوجد ملف</div>
+                    }
+                    else
+                    {
+                        <div class="file-item">
+                            <span>@Model.CR_File</span>
+                            <a href='@("/Upload/" + Uri.EscapeDataString(Model.CR_File))' target="_blank" class="download-icon" title="عرض الملف">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                @* الرقم الضريبي *@
+                <div class="file-category">
+                    <div class="fw-bold mb-2">الرقم الضريبي</div>
+                    @if (string.IsNullOrEmpty(Model.Tax_File))
+                    {
+                        <div class="text-muted">لا يوجد ملف</div>
+                    }
+                    else
+                    {
+                        <div class="file-item">
+                            <span>@Model.Tax_File</span>
+                            <a href='@("/Upload/" + Uri.EscapeDataString(Model.Tax_File))' target="_blank" class="download-icon" title="عرض الملف">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                @* العنوان الوطني *@
+                <div class="file-category">
+                    <div class="fw-bold mb-2">العنوان الوطني</div>
+                    @if (string.IsNullOrEmpty(Model.National_Address_File))
+                    {
+                        <div class="text-muted">لا يوجد ملف</div>
+                    }
+                    else
+                    {
+                        <div class="file-item">
+                            <span>@Model.National_Address_File</span>
+                            <a href='@("/Upload/" + Uri.EscapeDataString(Model.National_Address_File))' target="_blank" class="download-icon" title="عرض الملف">
+                                <i class="fa-solid fa-eye"></i>
+                            </a>
+                        </div>
+                    }
+                </div>
+
+                @* ملفات التصميم *@
+                <div class="file-category">
+                    <div class="fw-bold mb-2">ملفات التصميم</div>
+                    @if (designFiles.Count == 0)
+                    {
+                        <div class="text-muted">لا يوجد ملفات</div>
+                    }
+                    else
+                    {
+                        foreach (var file in designFiles)
+                        {
+                            <div class="file-item">
+                                <span>@file</span>
+                                <a href='@("/Upload/" + Uri.EscapeDataString(file))' target="_blank" class="download-icon" title="عرض الملف">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+
+                @* المرفقات *@
+                <div class="file-category">
+                    <div class="fw-bold mb-2">المرفقات</div>
+                    @if (attachments.Count == 0)
+                    {
+                        <div class="text-muted">لا يوجد ملفات</div>
+                    }
+                    else
+                    {
+                        foreach (var file in attachments)
+                        {
+                            <div class="file-item">
+                                <span>@file</span>
+                                <a href='@("/Upload/" + Uri.EscapeDataString(file))' target="_blank" class="download-icon" title="عرض الملف">
+                                    <i class="fa-solid fa-eye"></i>
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- بوكس القرار (نفس لجنة الاعتماد) -->
+        <div class="left-box">
+            <div class="section-title">تحديث حالة الطلب</div>
+
+            <form asp-action="UpdateOrderStatus" asp-controller="Home" method="post">
+                <input type="hidden" name="orderId" value="@Model.ID" />
+
+                <label class="fw-bold">حالة طلب #@Model.ID</label>
+
+                <select class="form-select" id="orderStatus" name="Status" style="direction:rtl;">
+                    @if (Model.Status == "مدفوع")
+                    {
+                        <option value="">اختر</option>
+                        <option value="جدولة التصنيع">جدولة التصنيع</option>
+                        <option value="بدء التصنيع">بدء التصنيع</option>
+                        <option value="جاهز للتسليم">جاهز للتسليم</option>
+                        <option value="منفذ">تم تسليم المنتج للعميل</option>
+                    }
+                    else
+                    {
+                        @foreach (var status in allStatuses)
+                        {
+                            if (Model.Status == status)
+                            {
+                                if (Model.Status == "منفذ")
+                                {
+                                    <option value="منفذ">تم تسليم المنتج للعميل</option>
+                                }
+                                else
+                                {
+                                    <option value="@status" selected="selected">@status</option>
+                                }
+                            }
+                            else
+                            {
+                                <option value="@status">@status</option>
+                            }
+                        }
+                    }
+                </select>
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <button type="submit" class="btn-submit">تحديث</button>
+                    <a href="/Home/RecentRequests" class="btn-cancel">العودة</a>
+                </div>
+            </form>
+        </div>
+
+
+
+    </div>
+
+    <script>
+        const idLabel = document.getElementById('IDLabel');
+        const job_ID = '@ViewBag.Job_ID';
+        const isIAU = @(ViewBag.IsIAU.ToString().ToLower());
+
+        if(isIAU) {
+            if(job_ID.length === 6) idLabel.textContent = "الرقم الوظيفي";
+            else idLabel.textContent = "الرقم الأكاديمي";
+        } else {
+            idLabel.textContent = "رقم الهوية";
+        }
+    </script>
+
+    <script>
+        var designFiles = string.IsNullOrEmpty(Model.Files) ? new List<string>() : Model.Files.Split(';').ToList();
+        var attachments = string.IsNullOrEmpty(Model.Attachments) ? new List<string>() : Model.Attachments.Split(';').ToList();
+
+        function renderFiles(listId, files) {
+            const ul = document.getElementById(listId);
+            ul.innerHTML = "";
+            files.forEach(file => {
+                const li = document.createElement("li");
+                li.innerHTML = `<span>${file}</span> <button onclick="alert('فتح الملف: ${file}')">عرض</button>`;
+                ul.appendChild(li);
+            });
+        }
+
+        renderFiles("designFilesList", designFiles);
+        renderFiles("attachmentsList", attachments);
+    </script>
+</body>
+</html>

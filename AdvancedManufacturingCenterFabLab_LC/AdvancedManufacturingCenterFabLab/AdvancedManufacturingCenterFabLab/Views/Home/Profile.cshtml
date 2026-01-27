@@ -1,0 +1,218 @@
+﻿@model AdvancedManufacturingCenterFabLab.Data.User
+
+@{
+    ViewData["Title"] = "الملف الشخصي";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>الملف الشخصي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f9f8f6;
+            font-family: "Tajawal", sans-serif;
+        }
+
+
+        .profile-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 60%;
+            margin: 60px auto;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .profile-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #0c343e;
+            margin-bottom: 15px;
+        }
+
+        .profile-title {
+            color: #bb9521;
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .profile-info {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .profile-row {
+            display: grid;
+            grid-template-columns: 200px 1fr; 
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding: 8px 0;
+            gap: 10px; 
+        }
+
+
+        .profile-label {
+            color: #0c343e;
+            font-weight: 600;
+        }
+
+        .profile-value {
+            color: #bb9521;
+            font-weight: 500;
+            text-align: right;
+        }
+
+
+        .edit-mode {
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+
+    <form method="post" action="/Home/UpdateProfile">
+
+        <div class="profile-container">
+
+            <div class="profile-header">
+                <div class="profile-img mx-auto mb-3"></div>
+                <h3 class="profile-title">@Model.Full_Name</h3>
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-row">
+                    <span class="profile-label">الاسم بالكامل:</span>
+                    <span class="profile-value view-mode">@Model.Full_Name</span>
+                    <input class="edit-mode form-control" name="Full_Name" value="@Model.Full_Name" style="display:none;" />
+                </div>
+
+                <div class="profile-row">
+                    <span class="profile-label">البريد الإلكتروني:</span>
+
+                    <!-- وضع العرض -->
+                    <span class="profile-value view-mode">@Model.Email</span>
+
+                    <!-- وضع التعديل (مخفي في البداية) -->
+                    <input class="edit-mode form-control"
+                           value="@Model.Email"
+                           disabled
+                           readonly
+                           style="display:none;" />
+
+                    <!-- يرسل القيمة فقط -->
+                    <input type="hidden" name="Email" value="@Model.Email" />
+                </div>
+
+
+                <div class="profile-row">
+                    <span class="profile-label">رقم الجوال:</span>
+                    <span class="profile-value view-mode">@Model.Phone</span>
+                    <input class="edit-mode form-control" name="Phone" value="@Model.Phone" style="display:none;" />
+                </div>
+
+                <div class="profile-row">
+                    <span class="profile-label">التحويلة:</span>
+                    <span class="profile-value view-mode">@Model.Ext_Num</span>
+                    <input class="edit-mode form-control" name="Ext_Num" value="@Model.Ext_Num" style="display:none;" />
+                </div>
+
+
+                <div class="profile-row">
+                    <span class="profile-label">رقم السجل التجاري:</span>
+                    <span class="profile-value view-mode">@Model.CR_Number_User</span>
+                    <input class="edit-mode form-control" name="CR_Number_User" value="@Model.CR_Number_User" style="display:none;" />
+
+                </div>
+
+                <div class="profile-row">
+                    <span class="profile-label">الرقم الضريبي:</span>
+                    <span class="profile-value view-mode">@Model.Tax_Number_User</span>
+                    <input class="edit-mode form-control" name="Tax_Number_User" value="@Model.Tax_Number_User" style="display:none;" />
+
+                </div>
+
+                <div class="profile-row">
+                    <span class="profile-label">العنوان الوطني:</span>
+                    <span class="profile-value view-mode">@Model.NA_Number_User</span>
+                    <input class="edit-mode form-control" name="NA_Number_User" value="@Model.NA_Number_User" style="display:none;" />
+                </div>
+
+            </div>
+
+
+            <div class="text-center mb-3" style="margin-top:25px;">
+
+
+                <button id="editBtn" type="button" class="btn px-4"
+                        style="background-color:#0c343e; color:white; border:none;">
+                    تعديل
+                </button>
+
+                <button id="saveBtn" type="submit" class="btn px-4"
+                        style="background-color:#bb9521; color:white; border:none; display:none;">
+                    حفظ
+                </button>
+
+                <button id="cancelBtn" type="button" class="btn px-4"
+                        style="background-color:#0c343e; color:white; border:none; display:none;">
+                    إلغاء
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.js"></script>
+
+    <script>
+        const editBtn = document.getElementById("editBtn");
+        const saveBtn = document.getElementById("saveBtn");
+        const cancelBtn = document.getElementById("cancelBtn");
+
+        const viewMode = document.querySelectorAll(".view-mode");
+        const editMode = document.querySelectorAll(".edit-mode");
+
+        editBtn.onclick = () => {
+            viewMode.forEach(v => v.style.display = "none");
+            editMode.forEach(e => e.style.display = "block");
+
+            editBtn.style.display = "none";
+            saveBtn.style.display = "inline-block";
+            cancelBtn.style.display = "inline-block";
+        };
+
+        cancelBtn.onclick = () => {
+            viewMode.forEach(v => v.style.display = "inline");
+            editMode.forEach(e => e.style.display = "none");
+
+            editBtn.style.display = "inline-block";
+            saveBtn.style.display = "none";
+            cancelBtn.style.display = "none";
+        };
+    </script>
+
+
+</body>
+</html>
